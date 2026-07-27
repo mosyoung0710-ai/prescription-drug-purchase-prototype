@@ -61,8 +61,8 @@ document.addEventListener("click", (event) => {
   const action = event.target.closest("[data-action]");
   if (action?.dataset.action === "toast") say(action.dataset.message || "演示动作");
   if (action?.dataset.action === "payBlocked") {
-    say("处方未完成，需先回到处方流程");
-    setTimeout(() => showPage("rx-audit"), 900);
+    say("处方状态已变化，需先回到医生开方中");
+    setTimeout(() => showPage("order-detail-consulting"), 900);
   }
   if (action?.dataset.action === "rxPreviewBack") showPage(rxPreviewReturnPage);
 });
@@ -93,6 +93,22 @@ document.addEventListener("click", (event) => {
   tab.classList.add("active");
   const stateText = panel?.querySelector("#eduStateText");
   if (stateText) stateText.textContent = tab.dataset.state || tab.textContent.trim();
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-step-active]");
+  if (!button) return;
+  const active = Number(button.dataset.stepActive);
+  const state = button.dataset.stepState || button.textContent.trim();
+  button.parentElement?.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
+  button.classList.add("active");
+  const stateText = document.getElementById("stepStateText");
+  const steps = document.querySelectorAll("#interactiveStepper span");
+  if (stateText) stateText.textContent = state;
+  steps.forEach((step, index) => {
+    step.classList.toggle("done", index < active);
+    step.classList.toggle("current", index === active && active < steps.length);
+  });
 });
 
 document.addEventListener("click", (event) => {

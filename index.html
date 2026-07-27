@@ -38,6 +38,7 @@
         <button class="nav-item" data-page="order-detail-audit">订单详情｜处方审核中</button>
         <button class="nav-item" data-page="order-detail-payable">订单详情｜待支付</button>
         <button class="nav-item" data-page="order-detail-closed-rx">订单详情｜已关闭（处方已开具）</button>
+        <button class="nav-item" data-page="stepper-demo">组件示例｜处方流程步骤条</button>
         <div class="nav-group">AI 问医与患教端</div>
         <button class="nav-item" data-page="ai-apply">AI 问医｜处方申请</button>
         <button class="nav-item" data-page="ai-info">AI 问医｜填写信息</button>
@@ -232,8 +233,8 @@
           <div class="bottom-action"><button data-goto="rx-pending">提交审核并同意问诊</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag change">已有页面改造</span><h2>用药人信息｜胰岛素药品</h2><p>按胰岛素固定诊断和主诉模板展示。</p></div>
-          <div class="notes"><h3>页面说明</h3><p><strong>字段和资料（两类药共用）</strong></p><p>1. 页面根据当前商品所属药品类型加载对应的诊断选项和主诉模板；药品类型由商品决定。</p><p>2. 身份证照片非必传；上传或更换身份证照片后识别身份证号、姓名、性别和年龄，识别结果允许用户修改；未上传照片时，身份证号、姓名、性别和年龄均可手动填写。儿童没有本人手机号时可填写父母手机号。</p><p>3. 既往明确诊断为单选；主诉为两个固定模板单选，首次进入默认选中模板 1。</p><p>4. 附件按既往病历、历史处方、检查报告三种类型分别上传；每种类型最多上传 6 张，单张不超过 2MB，只支持图片格式。不符合要求的图片不加入已上传列表，并提示对应原因。</p><p>5. 切换附件类型时只展示当前类型下已上传的图片；再次切回原类型时展示该类型此前已上传的图片。</p><p>6. 药品编码、通用名称、规格和带单位的数量从当前商品及购买数量中取得，随本次提交一起保存并提交第三方互联网医院。</p><p>7. 《互联网诊疗风险告知及知情同意书》展示第三方互联网医院提供的正式正文。</p><p><strong>提交（两类药共用）</strong></p><p><strong>校验必填项</strong></p><p>1. 校验身份证号、真实姓名、性别、年龄、手机号、诊断、主诉、至少一张资料附件、知情确认和药品资料；身份证照片不作为必传项。</p><p><strong>提交结果</strong></p><p>1. 点击“提交审核并同意问诊”后，按钮进入提交中状态，提交完成前不可重复点击。</p><p>2. 提交未成功时停留当前页，保留全部已填内容并吐司提示“提交失败，请稍后重试”，用户可再次提交。</p><p>3. 未出现普通提交失败时，继续判断实名认证结果；实名认证不通过时停留当前页，保留全部已填内容，并吐司提示“实名认证失败，请修改后再次提交”。</p><p>4. 实名认证通过后创建商城订单，并进入“待接诊”。</p><p>5. 从开方失败或“待补充处方信息”订单进入时，展示上一轮已填内容；用户修改后再次提交。</p><p><strong>胰岛素专属规则</strong></p><p>1. 选中“2型糖尿病”时，在选项区下方以灰色小字展示“口服药控制不佳或存在禁忌症需胰岛素治疗”。</p><p>2. 选中“妊娠糖尿病”时，在选项区下方以灰色小字展示“妊娠期血糖控制需胰岛素干预”。</p><p>3. 两条说明使用同一固定位置，切换诊断时只展示当前诊断对应的内容；其他诊断无补充说明。</p></div>
+          <div class="page-head"><span class="tag change">已有页面改造</span><h2>用药人信息｜胰岛素药品</h2><p>补充顶部步骤条口径和提交第三方互联网医院所需药品字段说明。</p></div>
+          <div class="notes"><h3>页面说明</h3><p><strong>顶部处方流程步骤条（两类药共用）</strong></p><p>1. 顶部步骤条随当前业务状态更新：填写信息时第 1 步进行中；待接诊、问诊中和开方失败时第 2 步进行中；处方待审核时第 3 步进行中；处方审核通过、商城订单待支付时第 4 步进行中；支付完成后全部步骤完成。</p><p>2. 已完成步骤标记为完成，当前步骤高亮，未开始步骤保持未完成；审核驳回并返回医生修改时，第 2 步重新显示为进行中。</p><p><strong>字段和资料（两类药共用）</strong></p><p>1. 页面根据当前商品所属药品类型加载对应的诊断选项和主诉模板；药品类型由商品决定。</p><p>2. 身份证照片非必传；上传或更换身份证照片后识别身份证号、姓名、性别和年龄，识别结果允许用户修改；未上传照片时，身份证号、姓名、性别和年龄均可手动填写。儿童没有本人手机号时可填写父母手机号。</p><p>3. 既往明确诊断为单选；主诉为两个固定模板单选，首次进入默认选中模板 1。</p><p>4. 附件按既往病历、历史处方、检查报告三种类型分别上传；每种类型最多上传 6 张，单张不超过 2MB，只支持图片格式。不符合要求的图片不加入已上传列表，并提示对应原因。</p><p>5. 切换附件类型时只展示当前类型下已上传的图片；再次切回原类型时展示该类型此前已上传的图片。</p><p>6. 药品编码、通用名称、规格和带单位的数量从当前商品及购买数量中取得，随本次提交一起保存并提交第三方互联网医院。</p><p>7. 《互联网诊疗风险告知及知情同意书》展示第三方互联网医院提供的正式正文。</p><p><strong>第三方互联网医院字段说明</strong></p><p>提交第三方互联网医院的药品资料包含药品编码、通用名称、规格和带单位的数量；这些字段由当前商品及购买数量带入，不由用户手动填写。</p><p><strong>提交（两类药共用）</strong></p><p><strong>校验必填项</strong></p><p>1. 校验身份证号、真实姓名、性别、年龄、手机号、诊断、主诉、至少一张资料附件、知情确认和药品资料；身份证照片不作为必传项。</p><p><strong>提交结果</strong></p><p>1. 点击“提交审核并同意问诊”后，按钮进入提交中状态，提交完成前不可重复点击。</p><p>2. 提交未成功时停留当前页，保留全部已填内容并吐司提示“提交失败，请稍后重试”，用户可再次提交。</p><p>3. 未出现普通提交失败时，继续判断实名认证结果；实名认证不通过时停留当前页，保留全部已填内容，并吐司提示“实名认证失败，请修改后再次提交”。</p><p>4. 实名认证通过后创建商城订单，并进入“待接诊”。</p><p>5. 从开方失败或“待补充处方信息”订单进入时，展示上一轮已填内容；用户修改后再次提交。</p><p><strong>胰岛素专属规则</strong></p><p>1. 选中“2型糖尿病”时，在选项区下方以灰色小字展示“口服药控制不佳或存在禁忌症需胰岛素治疗”。</p><p>2. 选中“妊娠糖尿病”时，在选项区下方以灰色小字展示“妊娠期血糖控制需胰岛素干预”。</p><p>3. 两条说明使用同一固定位置，切换诊断时只展示当前诊断对应的内容；其他诊断无补充说明。</p><p><strong>步骤条交互示例</strong></p><p>点击左侧导航中的“组件示例｜处方流程步骤条”可查看各业务状态下的步骤条变化。</p></div>
         </aside>
       </section>
 
@@ -252,8 +253,8 @@
           <div class="bottom-action"><button data-goto="rx-pending">提交审核并同意问诊</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag change">已有页面改造</span><h2>用药人信息｜减重药品</h2><p>表达减重药固定诊断和主诉模板。</p></div>
-          <div class="notes"><h3>页面说明</h3><p><strong>用药人信息｜减重药（仅差异）</strong></p><p>1. 字段和资料、提交规则与胰岛素页的“两类药共用”规则一致；既往明确诊断选项及本次复诊主诉模板展示如图中减重药对应内容。</p></div>
+          <div class="page-head"><span class="tag change">已有页面改造</span><h2>用药人信息｜体重管理药品</h2><p>仅说明与两类药共用规则不同的诊断、主诉和药品字段来源。</p></div>
+          <div class="notes"><h3>页面说明</h3><p><strong>用药人信息｜减重药（仅差异）</strong></p><p>1. 字段和资料、提交规则与胰岛素页的“两类药共用”规则一致；既往明确诊断选项及本次复诊主诉模板展示如图中减重药对应内容。</p><p><strong>第三方互联网医院字段说明</strong></p><p>减重药同样提交药品编码、通用名称、规格和带单位的数量；字段来源为当前体重管理药品和购买数量，不复用胰岛素专属诊断说明。</p><p><strong>步骤条交互示例</strong></p><p>点击左侧导航中的“组件示例｜处方流程步骤条”可查看各业务状态下的步骤条变化。</p></div>
         </aside>
       </section>
 
@@ -316,8 +317,8 @@
           <div class="bottom-action"><button data-goto="order-detail-audit">查看订单</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜处方审核中</h2><p>医生已开方，药师审核中，尚不可支付。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方状态变为“待审核”后，在已有内容后展示“已为您开具处方，正在由专业药师进行审核，请耐心等待”；“正在等待医生接诊”作为此前的过程记录继续保留。</p><p>2. 药师审核驳回并返回医生修改时继续保持在当前页面。</p><p>3. 点击“查看订单”进入当前订单详情。</p></div>
+          <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜处方审核中</h2><p>处方已生成、等待药师审核；审核驳回后回到医生开方中。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 处方状态变为“待审核”后，在已有内容后展示“已为您开具处方，正在由专业药师进行审核，请耐心等待”；“正在等待医生接诊”作为此前的过程记录继续保留。</p><p>2. 药师审核驳回并返回医生修改时，处方流程回到“问诊中”；医生重新提交审核后再次进入“处方审核中”。</p><p>3. 点击“查看订单”进入当前订单详情。</p></div>
         </aside>
       </section>
 
@@ -341,8 +342,8 @@
           <div class="bottom-action"><button data-goto="order-detail-payable">去支付</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜处方开具成功</h2><p>处方已开具完成，用户可查看电子处方并继续支付。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 审核通过后，在已有内容末尾展示电子处方卡片和用药提示；此前的“正在等待医生接诊”和“已为您开具处方，正在由专业药师进行审核，请耐心等待”继续保留。</p><p>2. 电子处方卡片展示患者信息（姓名、性别、年龄）、临床诊断、开方时间（年月日 时分秒）、药品通用名、规格、数量、用法用量和单次剂量；药品信息部分可不展示标题，具体样式以 UI 正式稿为准。</p><p>3. 点击“查看电子处方”进入电子处方预览。</p><p>4. 商城订单仍在 24 小时支付期限内且尚未支付时展示“去支付”；进入支付前再次检查订单状态。</p><p>5. 商城订单已支付或已关闭时展示“查看订单”，点击后返回对应订单详情。</p><p><strong>避免问诊结束覆盖处方成功状态</strong></p><p>处方审核通过后，第三方互联网医院问诊结束仅表示本次问诊会话结束，不改变已生效的处方结果，页面继续保持“处方开具成功”。</p></div>
+          <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜处方开具成功</h2><p>审核通过后展示电子处方；订单仍可支付时才展示支付入口。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 审核通过后，在已有内容末尾展示电子处方卡片和用药提示。</p><p>2. 电子处方卡片展示患者信息（姓名、性别、年龄）、临床诊断、开方时间（年月日 时分秒）、药品通用名、规格、数量、用法用量和单次剂量；药品信息部分可不展示标题，具体样式以 UI 正式稿为准。</p><p>3. 点击“查看电子处方”进入电子处方预览。</p><p>4. 商城订单仍在 24 小时支付期限内且尚未支付时展示“去支付”；进入支付前再次检查订单状态。</p><p>5. 商城订单已支付或已关闭时展示“查看订单”，点击后返回对应订单详情。</p><p><strong>避免问诊结束覆盖处方成功状态</strong></p><p>处方审核通过后，第三方互联网医院问诊结束仅表示本次问诊会话结束，不改变已生效的处方结果，页面继续保持“处方开具成功”。</p></div>
         </aside>
       </section>
 
@@ -365,7 +366,7 @@
           <div class="bottom-action ghost"><button data-goto="order-detail-closed-rx">查看订单</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增状态</span><h2>处方开具成功｜查看订单</h2><p>用于订单已支付或已关闭后的处方回看，不能继续支付。</p></div>
+          <div class="page-head"><span class="tag add">新增状态</span><h2>处方开具成功｜查看订单</h2><p>用于已支付、已关闭或售后订单回看已保存处方。</p></div>
           <div class="notes"><h3>页面说明</h3><p>1. 从已支付、待发货、待收货、已完成、售后或已关闭订单查看处方时，读取该订单已经保存的处方和完整消息记录。</p><p>2. 底部“查看订单”返回发起查看的订单详情。</p><p>3. 点击电子处方卡片进入预览，预览返回后仍停留在当前查看订单版本。</p></div>
         </aside>
       </section>
@@ -386,8 +387,8 @@
           <div class="bottom-action ghost"><button data-goto="order-detail-need-info">查看订单</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增异常状态</span><h2>处方流程窗口｜开方失败</h2><p>开方失败后返回用药人信息页修改。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 开方失败时保存失败原因和失败时间，并将商城订单对应状态更新为“待补充处方信息”。</p><p>2. 点击“去修改”进入当前商品对应的用药人信息页，带出上一轮提交内容。</p><p>3. 修改后重新提交时沿用原商城订单和处方任务，并新增一轮开方记录；商城订单的当前开方记录更新为最新一轮。</p><p>4. 点击“查看订单”进入当前商城订单的“待补充处方信息”详情。</p></div>
+          <div class="page-head"><span class="tag add">新增异常状态</span><h2>处方流程窗口｜开方失败</h2><p>进入问诊后医生判断复诊诊断不符合要求时进入本页。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 进入问诊后，医生判断复诊诊断不符合要求时保存失败原因和失败时间，并将商城订单对应状态更新为“待补充处方信息”。</p><p>2. 点击“去修改”进入当前商品对应的用药人信息页，带出上一轮提交内容。</p><p>3. 修改后重新提交时沿用原商城订单和处方任务，并新增一轮开方记录；商城订单的当前开方记录更新为最新一轮。</p><p>4. 点击“查看订单”进入当前商城订单的“待补充处方信息”详情。</p></div>
         </aside>
       </section>
 
@@ -403,7 +404,7 @@
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增查看状态</span><h2>电子处方预览</h2><p>全屏 PDF 预览，提供下载入口。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 电子处方文件保存至我方，用户后续查看和下载均使用我方保存的文件。</p><p>2. 从待支付订单进入时，返回“去支付”版本的处方成功页；从已支付或已关闭订单进入时，返回“查看订单”版本。</p><p>3. 文件尚在准备时展示准备中提示并允许重新加载；文件读取失败时保留当前页面入口，不改变处方和商城订单状态。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 电子处方文件保存至我方，用户后续查看和下载均使用我方保存的文件。</p><p>2. 文件尚在准备时展示准备中提示并允许重新加载；文件读取失败时保留当前页面入口，不改变处方和商城订单状态。</p></div>
         </aside>
       </section>
 
@@ -416,33 +417,33 @@
             <article class="app-order-card" data-goto="order-detail-need-info">
               <header><span>2026/07/22 14:25</span><em>待补充处方信息</em></header>
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
-              <footer><span>应付款 ¥299.00</span><button data-goto="order-detail-need-info">查看订单</button></footer>
+              <footer><span>应付款 ¥299.00</span></footer>
             </article>
             <article class="app-order-card" data-goto="order-detail-consulting">
               <header><span>2026/07/22 14:25</span><em>医生开方中</em></header>
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
-              <footer><span>应付款 ¥299.00</span><button data-goto="order-detail-consulting">查看订单</button></footer>
+              <footer><span>应付款 ¥299.00</span></footer>
             </article>
             <article class="app-order-card" data-goto="order-detail-audit">
               <header><span>2026/07/22 14:25</span><em>处方审核中</em></header>
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
-              <footer><span>应付款 ¥299.00</span><button data-goto="order-detail-audit">查看订单</button></footer>
+              <footer><span>应付款 ¥299.00</span></footer>
             </article>
             <article class="app-order-card" data-goto="order-detail-payable">
               <header><span>2026/07/22 14:25</span><em>待支付</em></header>
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
-              <footer><span>应付款 ¥299.00</span><button data-goto="order-detail-payable">查看订单</button></footer>
+              <footer><span>应付款 ¥299.00</span></footer>
             </article>
             <article class="app-order-card" data-goto="order-detail-closed-rx">
               <header><span>2026/07/22 14:25</span><em>已关闭</em></header>
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
-              <footer><span>处方已开具</span><button data-goto="order-detail-closed-rx">查看订单</button><button data-goto="rx-success-view-only">查看处方</button></footer>
+              <footer><span>处方已开具</span><button data-goto="rx-success-view-only">查看处方</button></footer>
             </article>
           </div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增页面</span><h2>我的订单｜处方流程与处方回看</h2><p>用户中途离开后，可从订单列表回到处方流程；处方已开具后保留回看入口。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方药商城订单根据处方任务的当前开方记录和商城订单状态展示以下结果：</p><p>• 当前开方记录失败、等待用户修改：待补充处方信息。</p><p>• 第三方互联网医院待接诊或问诊中：医生开方中。</p><p>• 第三方互联网医院处方待审核或审核驳回处理中：处方审核中。</p><p>• 处方审核通过且商城订单可支付：待支付。</p><p>• 商城订单已关闭：已关闭；已保存处方时同时提供处方查看入口。</p><p>2. 订单按创建时间倒序展示。状态更新后只更新该订单的状态和操作，不新增重复订单卡片。</p><p>3. 点击订单卡片或“查看订单”进入对应订单详情；“去补充”和“继续开方”分别进入该订单当前的资料页或处方流程页。</p><p>4. 处方已开具的订单始终保留“查看处方”入口；点击后先进入该订单的处方成功页面，再由处方卡片进入电子处方预览。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 处方药商城订单根据处方任务的当前开方记录和商城订单状态展示以下结果：</p><p>• 当前开方记录失败、等待用户修改：待补充处方信息。</p><p>• 第三方互联网医院待接诊、问诊中或审核驳回后医生修改中：医生开方中。</p><p>• 处方已创建、等待审核：处方审核中。</p><p>• 处方审核通过且商城订单可支付：待支付。</p><p>• 商城订单已关闭：已关闭；已保存处方时同时提供处方查看入口。</p><p>2. 订单按创建时间倒序展示。状态更新后只更新该订单的状态和操作，不新增重复订单卡片。</p><p>3. 点击订单卡片进入对应订单详情。</p><p>4. 处方已开具的订单始终保留“查看处方”入口；点击后先进入该订单的处方成功页面，再由处方卡片进入电子处方预览。</p></div>
         </aside>
       </section>
 
@@ -487,7 +488,7 @@
           <div class="statusbar">14:25 <span>5G 72%</span></div>
           <div class="topbar"><button data-goto="order-list">‹</button><strong>订单详情</strong></div>
           <div class="phone-body">
-            <section class="detail-status"><h3>处方审核中</h3><p>处方正在审核，通过后可继续支付。</p></section>
+            <section class="detail-status"><h3>处方审核中</h3><p>处方已生成，正在等待药师审核。</p></section>
             <section class="address-card"><b>示例患者 138****0000</b><p>示例省示例市示例区示例路 100 号</p></section>
             <section class="card order-shop"><h3>示例官方药房</h3><div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p><strong>¥299.00</strong><em>×1</em></p></div></div></section>
             <section class="card rows"><p><span>商品金额</span><b>¥299.00</b></p><p><span>配送费</span><b>¥0.00</b></p><p><span>优惠金额</span><b>-¥0.00</b></p><p><span>订单编号</span><b>ORDER-DEMO-0001</b></p><p><span>创建时间</span><b>2026/07/22 14:25</b></p></section>
@@ -495,9 +496,8 @@
           <div class="detail-actions"><button data-goto="rx-audit">继续开方</button><button class="secondary">联系客服</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜处方审核中</h2><p>处方未完成时不可支付，可回到处方流程继续等待审核。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方已创建、等待审核或审核驳回后由医生修改时展示该状态。</p><p>2. 点击“继续开方”时查询最新状态，并进入处方审核中或已经推进的处方成功页面。</p><p>3. 从其他支付入口进入时再次校验处方结果；处方尚未审核通过时提示“处方未完成，需先回到处方流程”，随后进入当前处方状态页。</p></div>
-          <div class="notes demo-area"><h3>仅供原型演示</h3><p>用于演示漏网入口触发支付时的最终兜底拦截，不属于 App 正式页面功能。</p><button class="line-btn" data-action="payBlocked">仅供原型演示：触发支付兜底</button></div>
+          <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜处方审核中</h2><p>仅表示处方已生成、等待审核，不承接审核驳回后的医生修改状态。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 处方已创建、等待审核时展示该状态。</p><p>2. 点击“继续开方”时进入当前处方流程；若处方状态已变化，则进入医生开方中或处方开具成功对应页面。</p></div>
         </aside>
       </section>
 
@@ -515,8 +515,8 @@
           <div class="detail-actions"><button data-goto="rx-success">查看处方</button><button data-action="toast" data-message="演示：进入现有支付页">立即支付</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜处方已开具、待支付</h2><p>处方成功后恢复支付能力。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方审核通过、商城订单尚未支付且仍在支付期限内时展示该状态。</p><p>2. “查看处方”和“开方记录”均进入当前订单的处方成功页面。</p><p>3. 点击支付时再次校验订单支付期限和处方审核结果；校验通过后进入现有支付页。</p><p>4. 支付成功后商城订单进入现有待发货流程，订单详情按现有订单状态展示。</p><p>5. 页面停留期间订单达到关闭时间时，刷新为已关闭状态并关闭支付入口。</p></div>
+          <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜待支付</h2><p>处方审核通过且订单仍可支付时展示支付入口和处方信息卡片。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 处方审核通过、商城订单尚未支付且仍在支付期限内时展示该状态；页面新增处方信息卡片，展示开方医生姓名和开方记录查看入口。</p><p>2. 点击底部“查看处方”或处方信息卡片中开方记录的“查看”，进入当前订单的处方成功页面。</p><p>3. 点击支付时再次校验订单支付期限和处方审核结果；校验通过后进入现有支付页。</p><p>4. 支付成功后商城订单进入现有待发货流程，订单详情按现有订单状态展示。</p><p>5. 页面停留期间订单达到关闭时间时，刷新为已关闭状态并关闭支付入口。</p></div><div class="notes demo-area"><h3>仅供原型演示</h3><p>用于演示待支付入口点击支付时再次校验，发现处方状态已回退到医生开方中后的兜底处理。</p><button class="line-btn" data-action="payBlocked">仅供原型演示：触发支付兜底</button></div>
         </aside>
       </section>
 
@@ -535,7 +535,46 @@
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜已关闭（处方已开具）</h2><p>订单关闭后不可支付，但处方已开具时仍保留回看入口。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 商城订单已关闭且已保存审核通过的处方时展示处方信息和开方记录。</p><p>2. 点击处方入口进入“处方开具成功｜查看订单”，再由电子处方卡片进入预览。</p><p>3. 订单关闭时间、关闭原因和处方结果分别保存；订单关闭不覆盖已经生成的处方记录。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 商城订单已关闭且处方已审核通过时展示该状态；页面展示处方信息卡片、开方医生姓名和开方记录查看入口。</p><p>2. 点击底部“查看处方”或处方信息卡片中开方记录的“查看”，进入“处方开具成功｜查看订单”。</p></div>
+        </aside>
+      </section>
+
+
+      <section class="page" id="stepper-demo">
+        <div class="phone">
+          <div class="statusbar">14:25 <span>5G 72%</span></div>
+          <div class="topbar"><button data-goto="patient-insulin">‹</button><strong>处方流程步骤条</strong></div>
+          <div class="phone-body">
+            <section class="card step-demo-card">
+              <h3>处方流程步骤条交互示例</h3>
+              <p class="hint">点击下方业务状态，查看步骤圆点和连接线如何变化。</p>
+              <div class="demo-switch wrap step-state-switch" aria-label="业务状态切换">
+                <button data-step-active="0" data-step-state="填写信息中">填写信息中</button>
+                <button data-step-active="1" data-step-state="待接诊">待接诊</button>
+                <button data-step-active="1" data-step-state="问诊中">问诊中</button>
+                <button data-step-active="2" data-step-state="处方审核中">处方审核中</button>
+                <button data-step-active="1" data-step-state="审核驳回后医生修改中">审核驳回</button>
+                <button class="active" data-step-active="3" data-step-state="处方开具成功">处方开具成功</button>
+                <button data-step-active="4" data-step-state="已支付">已支付</button>
+              </div>
+              <p class="current-state">当前业务状态：<strong id="stepStateText">处方开具成功</strong></p>
+              <div class="stepper interactive-stepper" id="interactiveStepper">
+                <span class="done">1 填写信息</span>
+                <span class="done">2 医生开方</span>
+                <span class="done">3 审核处方</span>
+                <span class="current">4 支付订单</span>
+              </div>
+              <div class="step-legend">
+                <p><b>已完成：</b>圆点填充，通向下一步的虚线点亮。</p>
+                <p><b>进行中：</b>仅描边和文字高亮，不表示已经完成。</p>
+                <p><b>审核驳回：</b>回到医生开方中，第 2 步重新显示进行中。</p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="page-head"><span class="tag change">组件示例</span><h2>处方流程步骤条交互示例</h2><p>用于对齐填写、医生开方、审核处方和支付订单四步状态。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 步骤完成后，才点亮该步骤圆点及其通向下一步的连接线。</p><p>2. 当前进行中的步骤只高亮描边和文字，圆点不填充。</p><p>3. 待接诊、问诊中和开方失败均属于“医生开方”进行中；审核驳回并返回医生修改时也回到该步骤。</p><p>4. 处方开具成功表示审核已完成、支付尚未完成，因此前三步完成，第 4 步进行中。</p></div>
         </aside>
       </section>
 
@@ -639,7 +678,7 @@
             </main>
           </div>
         </div>
-        <aside class="side"><div class="page-head"><span class="tag add">新增桌面状态</span><h2>患教端聊天页｜处方成功</h2><p>展示同一聊天页在处方开具成功后的完整记录。</p></div><div class="notes"><h3>页面说明</h3><p>1. 患教端与患者 AI 问医读取同一条处方任务和当前开方记录，申请卡片、开具中提示、处方笺和失败提示各自只生成一次。</p><p>2. 处方审核通过时展示处方笺和用药提示；开方失败时展示失败结果。两种结果按处方任务当前状态互斥展示。</p><p>3. 点击处方笺进入本次电子处方预览。</p><p>4. 会话列表中的处方状态随该患者最新一条处方任务更新。</p></div></aside>
+        <aside class="side"><div class="page-head"><span class="tag add">新增桌面状态</span><h2>患教端聊天页｜处方成功</h2><p>患教端本次仅有蓝框部分有修改，用于展示处方开具成功后的新增记录。</p></div><div class="notes"><h3>页面说明</h3><p>1. 患教端与患者 AI 问医读取同一条处方任务和当前开方记录，申请卡片、开具中提示、处方笺和失败提示各自只生成一次。</p><p>2. 处方审核通过时展示处方笺和用药提示；开方失败时展示失败结果。两种结果按处方任务当前状态互斥展示。</p><p>3. 点击处方笺进入本次电子处方预览。</p><p>4. 会话列表中的处方状态随该患者最新一条处方任务更新。</p></div></aside>
       </section>
 
       <section class="page desktop-page" id="edu-chat-fail">
