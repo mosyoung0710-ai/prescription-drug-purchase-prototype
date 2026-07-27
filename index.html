@@ -39,7 +39,7 @@
         <button class="nav-item" data-page="order-detail-consulting">订单详情｜医生开方中</button>
         <button class="nav-item" data-page="order-detail-audit">订单详情｜处方审核中</button>
         <button class="nav-item" data-page="order-detail-payable">订单详情｜待支付</button>
-        <button class="nav-item" data-page="order-detail-closed-rx">订单详情｜已关闭（处方已开具）</button>
+        <button class="nav-item" data-page="order-detail-closed-rx">订单详情｜已关闭</button>
         <div class="nav-group">AI 问医与患教端</div>
         <button class="nav-item" data-page="ai-apply">AI 问医｜处方申请</button>
         <button class="nav-item" data-page="ai-info">AI 问医｜填写信息</button>
@@ -373,7 +373,7 @@
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜处方审核中（重新审核）</h2><p>医生修改处方后重新提交药师审核。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方状态变为“待审核”后，在已有内容后展示“已为您开具处方，正在由专业药师进行审核，请耐心等待”；“正在等待医生接诊”作为此前的过程记录继续保留。</p><p>2. 药师审核驳回并返回医生修改时，页面顶部步骤条回到“医生开方”；医生重新提交审核后再次变为“审核处方”。</p><p>3. 点击“查看订单”进入当前订单详情。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 医生修改处方并重新提交审核后展示本状态，页面保留此前的审核和医生修改记录。</p><p>2. 顶部步骤条再次变为“审核处方”。</p><p>3. 在消息流末尾再次展示“已为您开具处方，正在由专业药师进行审核，请耐心等待”。</p></div>
         </aside>
       </section>
 
@@ -422,7 +422,7 @@
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>处方开具成功｜查看订单</h2><p>用于已支付、已关闭或售后订单回看已保存处方。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 从已支付、待发货、待收货、已完成、售后或已关闭订单查看处方时，读取该订单已经保存的处方和完整消息记录。</p><p>2. 底部“查看订单”返回发起查看的订单详情。</p><p>3. 点击电子处方卡片进入预览，预览返回后仍停留在当前查看订单版本。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 从已支付、待发货、待收货、已完成、售后或已关闭订单查看处方时，读取该订单已经保存的处方和完整消息记录。</p><p>2. 底部“查看订单”返回发起查看的订单详情。</p><p>3. 进入电子处方预览后，点击返回回到此页面。</p></div>
         </aside>
       </section>
 
@@ -571,7 +571,7 @@
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜待支付</h2><p>处方审核通过且订单仍可支付时展示支付入口和处方信息卡片。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方审核通过、商城订单尚未支付且仍在支付期限内时展示该状态；页面新增处方信息卡片，展示开方医生姓名和开方记录查看入口。</p><p>2. 点击底部“查看处方”或处方信息卡片中开方记录的“查看”，进入当前订单的处方成功页面。</p><p><strong>点击“立即支付”</strong></p><p>处理与“处方流程｜处方开具成功”中的“去支付”一致。</p><p><strong>订单状态变化</strong></p><p>1. 支付成功后商城订单进入现有待发货流程，订单详情按现有订单状态展示。</p><p>2. 页面停留期间订单达到关闭时间时，刷新为已关闭状态并关闭支付入口。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 处方审核通过、商城订单尚未支付且仍在支付期限内时展示该状态；页面新增处方信息卡片（包含开方医生姓名和开方记录查看入口）。</p><p>2. 点击底部“查看处方”或处方信息卡片中开方记录的“查看”，进入当前订单的处方成功页面。</p><p><strong>点击“立即支付”</strong></p><p>处理与“处方流程｜处方开具成功”中的“去支付”一致。</p><p><strong>订单状态变化</strong></p><p>1. 支付成功后商城订单进入现有待发货流程，订单详情按现有订单状态展示。</p><p>2. 页面停留期间订单达到关闭时间时，刷新为已关闭状态并关闭支付入口。</p></div>
         </aside>
       </section>
 
@@ -589,8 +589,8 @@
           <div class="detail-actions"><button data-goto="rx-success-view-only">查看处方</button><button class="secondary">联系客服</button></div>
         </div>
         <aside class="side">
-          <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜已关闭（处方已开具）</h2><p>订单关闭后不可支付，但处方已开具时仍保留回看入口。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 商城订单已关闭且处方已审核通过时展示该状态；页面展示处方信息卡片、开方医生姓名和开方记录查看入口。</p><p>2. 点击底部“查看处方”或处方信息卡片中开方记录的“查看”，进入“处方开具成功｜查看订单”。</p></div>
+          <div class="page-head"><span class="tag add">新增状态</span><h2>订单详情｜已关闭</h2><p>订单关闭后不可支付，但处方已开具时仍保留回看入口。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 商城订单已关闭时展示该状态；处方已开具时展示处方信息卡片（包含开方医生姓名和开方记录查看入口）及“查看处方”，处方未开具时均不展示。</p><p>2. 点击底部“查看处方”或处方信息卡片中开方记录的“查看”，进入“处方开具成功｜查看订单”。</p></div>
         </aside>
       </section>
 
