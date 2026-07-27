@@ -571,19 +571,9 @@ textarea { min-height: 90px; resize: vertical; }
 
 .split-notes-page {
   grid-template-columns: minmax(390px, 430px) minmax(330px, 430px) minmax(330px, 430px);
+  min-width: 1190px;
 }
 
 .split-notes-page .notes-continuation {
   padding-top: 108px;
-}
-
-@media (max-width: 1320px) {
-  .split-notes-page {
-    grid-template-columns: minmax(390px, 430px) minmax(380px, 520px);
-  }
-
-  .split-notes-page .notes-continuation {
-    grid-column: 2;
-    padding-top: 0;
-  }
 }
