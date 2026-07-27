@@ -18,7 +18,7 @@ function showPage(target, options = {}) {
   pages.forEach((item) => item.classList.toggle("active", item.id === target));
   navItems.forEach((item) => item.classList.toggle("active", item.dataset.page === target));
   const chatBody = page.querySelector(".chat-body");
-  if (chatBody && /^(rx-(consulting|audit|success|success-view-only|fail)|ai-(progress|success|fail))$/.test(target)) {
+  if (chatBody && /^(rx-(consulting|audit|revising|success|success-view-only|fail)|ai-(progress|success|fail))$/.test(target)) {
     window.setTimeout(() => {
       chatBody.scrollTop = chatBody.scrollHeight;
     }, 0);

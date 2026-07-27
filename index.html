@@ -28,6 +28,7 @@
         <button class="nav-item" data-page="rx-pending">处方流程｜待接诊</button>
         <button class="nav-item" data-page="rx-consulting">处方流程｜问诊中</button>
         <button class="nav-item" data-page="rx-audit">处方流程｜处方审核中</button>
+        <button class="nav-item" data-page="rx-revising">处方流程｜医生修改处方中</button>
         <button class="nav-item" data-page="rx-success">处方流程｜处方开具成功</button>
         <button class="nav-item" data-page="rx-success-view-only">处方开具成功｜查看订单</button>
         <button class="nav-item" data-page="rx-fail">处方流程｜开方失败</button>
@@ -67,7 +68,7 @@
           <p>点击各链路卡片，可直接跳转至对应原型页面；各链路中只展示主流程和关键异常分支。</p>
         </div>
         <div class="logic-block-grid">
-          <div class="notes"><h3>App 商城</h3><p>1. 用户在用药人信息页提交成功后才创建商城订单；填写中退出不产生订单。</p><p>2. 开方失败后，用户修改资料重新提交时沿用原商城订单，并保留上一轮失败结果。</p><p>3. 用户离开 H5 后，通过订单列表和订单详情中的“去补充”“继续开方”“查看处方”重新进入流程；查看处方时先进入处方成功页，再由处方卡片打开 PDF。</p><p>4. 处方审核通过前不展示支付入口；审核通过且商城订单仍可支付时，才允许进入支付。</p><p><strong>知情同意记录（待开发确认）</strong></p><p>为便于追溯用户实际确认的内容，建议在本轮开方记录中保留协议名称、协议版本和同意时间；如协议不区分版本或系统已有统一留痕能力，可沿用现有方案，评审时由开发确认。</p><p><strong>商城订单超时关闭时的场景与处理</strong></p><p>商城订单超时关闭时，第三方互联网医院订单仍为待接诊的，同步取消；已经接诊的，继续接收处方结果，但商城订单保持关闭，不恢复支付。处方开具成功后仍可查看。</p></div>
+          <div class="notes"><h3>App 商城</h3><p>1. 用户在用药人信息页提交成功后才创建商城订单；填写中退出不产生订单。</p><p>2. 开方失败后，用户修改资料重新提交时沿用原商城订单，并保留上一轮失败结果。</p><p>3. 用户离开 H5 后，通过订单列表和订单详情中的“去补充”“继续开方”“查看处方”重新进入流程；查看处方时先进入处方成功页，再由处方卡片打开 PDF。</p><p>4. 处方审核通过前不展示支付入口；审核通过且商城订单仍可支付时，才允许进入支付。</p><p>5. 药师审核驳回后进入医生修改处方中，医生重新提交审核后回到处方审核中；商城订单状态仍为“医生开方中”，不新增订单状态。</p><p><strong>知情同意记录（待开发确认）</strong></p><p>为便于追溯用户实际确认的内容，建议在本轮开方记录中保留协议名称、协议版本和同意时间；如协议不区分版本或系统已有统一留痕能力，可沿用现有方案，评审时由开发确认。</p><p><strong>商城订单超时关闭时的场景与处理</strong></p><p>商城订单超时关闭时，第三方互联网医院订单仍为待接诊的，同步取消；已经接诊的，继续接收处方结果，但商城订单保持关闭，不恢复支付。处方开具成功后仍可查看。</p></div>
           <div class="notes"><h3>AI 问医与患教端</h3><p>1. 患教师生成处方单申请后，患者在 AI 问医中收到处方申请卡片。</p><p>2. 患者提交个人信息后进入处方开具中。</p><p>3. AI 问医将待接诊、医生开方和药师审核统一展示为“处方开具中”；患教端分别展示等待患者填写、待接诊、开方中、处方审核中、处方已开具、开方失败。</p><p>4. 状态变化后，患者 AI 问医消息和患教端对应记录一同变化。</p></div>
         </div>
 
@@ -88,6 +89,10 @@
               <button class="flow-card" data-goto="rx-consulting"><span>问诊中</span><i>医生信息</i></button>
               <b>→</b>
               <button class="flow-card" data-goto="rx-audit"><span>处方审核中</span><i>不可支付</i></button>
+              <b>→</b>
+              <button class="flow-card" data-goto="rx-revising"><span>医生修改处方中</span><i>订单仍为医生开方中</i></button>
+              <b>→</b>
+              <button class="flow-card" data-goto="rx-audit"><span>处方审核中</span><i>重新送审</i></button>
               <b>→</b>
               <button class="flow-card" data-goto="rx-success"><span>处方开具成功</span><i>去支付</i></button>
             </div>
@@ -299,7 +304,7 @@
         </aside>
       </section>
 
-      <section class="page" id="rx-audit">
+            <section class="page" id="rx-audit">
         <div class="phone chat-phone">
           <div class="statusbar">14:25 <span>5G 72%</span></div>
           <div class="topbar"><button>‹</button><strong>处方审核中</strong></div>
@@ -313,12 +318,38 @@
             <div class="bubble left">您好，我是示例医生，正在查看您的病历信息。</div>
             <div class="bubble left">您已确诊此类疾病并使用过该类药，且无过敏史，无相关禁忌症和不良反应，请问您是否还有需要补充的信息？如无，我将依据病历资料为您开具处方。</div>
             <p class="center-tip">已为您开具处方，正在由专业药师进行审核，请耐心等待</p>
+            <p class="center-tip">经药师审核，处方需要调整，医生正在修改，请耐心等待</p>
+            <p class="center-tip">已为您开具处方，正在由专业药师进行审核，请耐心等待</p>
           </div>
           <div class="bottom-action"><button data-goto="order-detail-audit">查看订单</button></div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜处方审核中</h2><p>处方已生成、等待药师审核；审核驳回后回到医生开方中。</p></div>
-          <div class="notes"><h3>页面说明</h3><p>1. 处方状态变为“待审核”后，在已有内容后展示“已为您开具处方，正在由专业药师进行审核，请耐心等待”；“正在等待医生接诊”作为此前的过程记录继续保留。</p><p>2. 药师审核驳回并返回医生修改时，处方流程<span class="dev-key">回到“问诊中”</span>；医生重新提交审核后再次进入“处方审核中”。</p><p>3. 点击“查看订单”进入当前订单详情。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 处方状态变为“待审核”后，在已有内容后展示“已为您开具处方，正在由专业药师进行审核，请耐心等待”；“正在等待医生接诊”作为此前的过程记录继续保留。</p><p>2. 药师审核驳回并返回医生修改时，页面顶部步骤条回到“医生开方”；医生重新提交审核后再次变为“审核处方”。</p><p>3. 点击“查看订单”进入当前订单详情。</p></div>
+        </aside>
+      </section>
+
+      <section class="page" id="rx-revising">
+        <div class="phone chat-phone">
+          <div class="statusbar">14:25 <span>5G 72%</span></div>
+          <div class="topbar"><button data-goto="rx-audit">‹</button><strong>医生修改处方中</strong></div>
+          <div class="stepper in-chat"><span class="done">1 填写信息</span><span class="current">2 医生开方</span><span>3 审核处方</span><span>4 支付订单</span></div>
+          <div class="orange-banner">医生需要详细了解您的病情后开方，请不要离开页面</div>
+          <div class="chat-body">
+            <div class="info-card"><h3>问诊信息</h3><p>用户信息：示例患者 / 女 / 29岁</p><p>既往诊断：2型糖尿病</p><p>病情描述：规律使用胰岛素治疗，近期血糖控制情况良好，无明显不适，申请续方购药。</p></div>
+            <div class="bubble right">医生您好，病历信息我已确认无误，请帮我开方。</div>
+            <p class="center-tip">正在等待医生接诊</p>
+            <div class="doctor-card"><div class="avatar">示</div><div><b>示例医生</b><p>主治医师 / 示例互联网医院 / 内科</p></div><em>执业证编号 11******90</em></div>
+            <div class="bubble left">您好，我是示例医生，正在查看您的病历信息。</div>
+            <div class="bubble left">您已确诊此类疾病并使用过该类药，且无过敏史，无相关禁忌症和不良反应，请问您是否还有需要补充的信息？如无，我将依据病历资料为您开具处方。</div>
+            <p class="center-tip">已为您开具处方，正在由专业药师进行审核，请耐心等待</p>
+            <p class="center-tip">经药师审核，处方需要调整，医生正在修改，请耐心等待</p>
+          </div>
+          <div class="bottom-action"><button data-goto="order-detail-consulting">查看订单</button></div>
+        </div>
+        <aside class="side">
+          <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜医生修改处方中</h2><p>药师审核驳回后，医生修改处方并重新提交审核。</p></div>
+          <div class="notes"><h3>页面说明</h3><p>1. 药师审核驳回并返回医生修改时，页面顶部步骤条<span class="dev-key">回到“医生开方”</span>。</p><p>2. 消息流保留此前问诊、开方和药师审核记录，并追加“经药师审核，处方需要调整，医生正在修改，请耐心等待”。</p><p>3. 商城订单状态仍展示为“医生开方中”，不新增订单状态；医生重新提交审核后再次进入“处方审核中”。</p></div>
         </aside>
       </section>
 
