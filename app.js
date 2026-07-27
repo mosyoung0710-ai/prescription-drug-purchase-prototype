@@ -96,22 +96,6 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-step-active]");
-  if (!button) return;
-  const active = Number(button.dataset.stepActive);
-  const state = button.dataset.stepState || button.textContent.trim();
-  button.parentElement?.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
-  button.classList.add("active");
-  const stateText = document.getElementById("stepStateText");
-  const steps = document.querySelectorAll("#interactiveStepper span");
-  if (stateText) stateText.textContent = state;
-  steps.forEach((step, index) => {
-    step.classList.toggle("done", index < active);
-    step.classList.toggle("current", index === active && active < steps.length);
-  });
-});
-
-document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-edu-state]");
   if (!button) return;
   const state = button.dataset.eduState;

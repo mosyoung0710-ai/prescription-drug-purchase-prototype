@@ -558,9 +558,12 @@ textarea { min-height: 90px; resize: vertical; }
 }
 
 
-.step-demo-card h3 { margin: 0 0 6px; font-size: 18px; }
-.step-state-switch { margin: 12px 0 14px; }
-.current-state { margin: 10px 0 14px; text-align: center; color: #344054; }
-.interactive-stepper { margin: 8px 0 16px; }
-.step-legend { display: grid; gap: 8px; }
-.step-legend p { margin: 0; padding: 9px 10px; color: #475467; background: #f8fafc; border: 1px solid #e5ebf3; border-radius: 8px; line-height: 1.55; }
+.note-link {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.note-link::after {
+  content: " ↗";
+}
