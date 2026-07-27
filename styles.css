@@ -59,6 +59,7 @@ button { border: 0; cursor: default; }
 .page-head p, .notes p { margin: 0 0 10px; color: var(--ink); line-height: 1.65; }
 .page-head p { color: var(--muted); }
 .notes h3 { margin: 0 0 12px; font-size: 17px; }
+.dev-key { color: #d93025; font-weight: 600; }
 .notes p:last-child { margin-bottom: 0; }
 .tag { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .tag.overview { color: #705000; background: #fff1bd; }
