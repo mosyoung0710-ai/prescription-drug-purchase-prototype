@@ -60,10 +60,6 @@ document.addEventListener("click", (event) => {
 
   const action = event.target.closest("[data-action]");
   if (action?.dataset.action === "toast") say(action.dataset.message || "演示动作");
-  if (action?.dataset.action === "payBlocked") {
-    say("处方状态已变化，需先回到医生开方中");
-    setTimeout(() => showPage("order-detail-consulting"), 900);
-  }
   if (action?.dataset.action === "rxPreviewBack") showPage(rxPreviewReturnPage);
 });
 
