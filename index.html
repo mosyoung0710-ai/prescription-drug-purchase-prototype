@@ -25,7 +25,7 @@
         <button class="nav-item" data-page="confirm-order">确认订单</button>
         <button class="nav-item" data-page="patient-insulin">用药人信息｜胰岛素</button>
         <button class="nav-item" data-page="patient-weight">用药人信息｜减重药</button>
-        <button class="nav-item" data-page="rx-waiting">处方流程｜待接诊</button>
+        <button class="nav-item" data-page="rx-pending">处方流程｜待接诊</button>
         <button class="nav-item" data-page="rx-consulting">处方流程｜问诊中</button>
         <button class="nav-item" data-page="rx-audit">处方流程｜处方审核中（首次审核）</button>
         <button class="nav-item" data-page="rx-revising">处方流程｜医生修改处方中</button>
@@ -36,7 +36,7 @@
         <button class="nav-item" data-page="rx-preview">电子处方预览</button>
         <button class="nav-item" data-page="order-list">我的订单｜处方流程与处方回看</button>
         <button class="nav-item" data-page="order-detail-need-info">订单详情｜待补充信息</button>
-        <button class="nav-item" data-page="order-detail-doctor">订单详情｜医生开方中</button>
+        <button class="nav-item" data-page="order-detail-consulting">订单详情｜医生开方中</button>
         <button class="nav-item" data-page="order-detail-audit">订单详情｜处方审核中</button>
         <button class="nav-item" data-page="order-detail-payable">订单详情｜待支付</button>
         <button class="nav-item" data-page="order-detail-closed-rx">订单详情｜已关闭</button>
@@ -85,7 +85,7 @@
               <b>→</b>
               <button class="flow-card" data-goto="patient-insulin"><span>用药人信息</span><i>提交后创建订单</i></button>
               <b>→</b>
-              <button class="flow-card" data-goto="rx-waiting"><span>待接诊</span><i>查看订单</i></button>
+              <button class="flow-card" data-goto="rx-pending"><span>待接诊</span><i>查看订单</i></button>
               <b>→</b>
               <button class="flow-card" data-goto="rx-consulting"><span>问诊中</span><i>医生信息</i></button>
               <b>→</b>
@@ -235,7 +235,7 @@
             <section class="form-section"><h3>资料附件 <em>*</em></h3><p class="hint">请选择本次上传的附件类型，最多上传 6 张图片，每张图片不超过 2MB</p><div class="chips"><button class="chip active">既往病历</button><button class="chip">历史处方</button></div><div class="upload-row"><button>已传</button><button>已传</button><button>+</button></div><p class="hint">已上传 2/6 张</p></section>
             <label class="check"><input type="checkbox" checked>确认已在线下就诊，使用过所购买药品且无过敏或不良反应，当前病情稳定，我已阅读<span class="terms-link" data-action="toast" data-message="演示：打开互联网诊疗风险告知及知情同意书">《互联网诊疗风险告知及知情同意书》</span></label>
           </div>
-          <div class="bottom-action"><button data-goto="rx-waiting">提交审核并同意问诊</button></div>
+          <div class="bottom-action"><button data-goto="rx-pending">提交审核并同意问诊</button></div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag change">已有页面改造</span><h2>用药人信息｜胰岛素药品</h2><p>补充顶部步骤条口径和提交第三方互联网医院所需药品字段说明。</p></div>
@@ -256,7 +256,7 @@
             <section class="form-section"><h3>资料附件 <em>*</em></h3><p class="hint">请选择本次上传的附件类型，最多上传 6 张图片，每张图片不超过 2MB</p><div class="chips"><button class="chip active">既往病历</button><button class="chip">历史处方</button></div><div class="upload-row"><button>+</button><button>+</button><button>+</button></div></section>
             <label class="check"><input type="checkbox" checked>确认已在线下就诊，使用过所购买药品且无过敏或不良反应，当前病情稳定，我已阅读<span class="terms-link" data-action="toast" data-message="演示：打开互联网诊疗风险告知及知情同意书">《互联网诊疗风险告知及知情同意书》</span></label>
           </div>
-          <div class="bottom-action"><button data-goto="rx-waiting">提交审核并同意问诊</button></div>
+          <div class="bottom-action"><button data-goto="rx-pending">提交审核并同意问诊</button></div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag change">已有页面改造</span><h2>用药人信息｜减重药</h2><p>仅说明与两类药共用规则不同的诊断和主诉差异。</p></div>
@@ -264,7 +264,7 @@
         </aside>
       </section>
 
-      <section class="page" id="rx-waiting">
+      <section class="page" id="rx-pending">
         <div class="phone chat-phone">
           <div class="statusbar">14:25 <span>5G 72%</span></div>
           <div class="topbar"><button>‹</button><strong>复诊开方</strong></div>
@@ -275,7 +275,7 @@
             <div class="bubble right">医生您好，病历信息我已确认无误，请帮我开方。</div>
             <p class="center-tip">正在等待医生接诊</p>
           </div>
-          <div class="bottom-action"><button data-goto="order-detail-doctor">查看订单</button></div>
+          <div class="bottom-action"><button data-goto="order-detail-consulting">查看订单</button></div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程｜待接诊</h2><p>刚进入处方流程，尚未获取医生信息。</p></div>
@@ -297,7 +297,7 @@
             <div class="bubble left">您好，我是示例医生，正在查看您的病历信息。</div>
             <div class="bubble left">您已确诊此类疾病并使用过该类药，且无过敏史，无相关禁忌症和不良反应，请问您是否还有需要补充的信息？如无，我将依据病历资料为您开具处方。</div>
           </div>
-          <div class="bottom-action"><button data-goto="order-detail-doctor">查看订单</button></div>
+          <div class="bottom-action"><button data-goto="order-detail-consulting">查看订单</button></div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程｜问诊中</h2><p>展示医生卡片和自动消息流，不提供聊天输入框。</p></div>
@@ -344,7 +344,7 @@
             <p class="center-tip">已为您开具处方，正在由专业药师进行审核，请耐心等待</p>
             <p class="center-tip">经药师审核，处方需要调整，医生正在修改，请耐心等待</p>
           </div>
-          <div class="bottom-action"><button data-goto="order-detail-doctor">查看订单</button></div>
+          <div class="bottom-action"><button data-goto="order-detail-consulting">查看订单</button></div>
         </div>
         <aside class="side">
           <div class="page-head"><span class="tag add">新增状态</span><h2>处方流程窗口｜医生修改处方中</h2><p>药师审核驳回后，医生修改处方并重新提交审核。</p></div>
@@ -474,7 +474,7 @@
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
               <footer><span>应付款 ¥299.00</span></footer>
             </article>
-            <article class="app-order-card" data-goto="order-detail-doctor">
+            <article class="app-order-card" data-goto="order-detail-consulting">
               <header><span>2026/07/22 14:25</span><em>医生开方中</em></header>
               <div class="goods"><div class="thumb"></div><div><b>甘精胰岛素注射液</b><p>规格：3ml:300单位*1支/盒</p><p>¥299.00 <i>×1</i></p></div></div>
               <footer><span>应付款 ¥299.00</span></footer>
@@ -520,7 +520,7 @@
         </aside>
       </section>
 
-      <section class="page" id="order-detail-doctor">
+      <section class="page" id="order-detail-consulting">
         <div class="phone">
           <div class="statusbar">14:25 <span>5G 72%</span></div>
           <div class="topbar"><button data-goto="order-list">‹</button><strong>订单详情</strong></div>
