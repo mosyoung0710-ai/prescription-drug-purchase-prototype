@@ -70,7 +70,7 @@ button { border: 0; cursor: default; }
 .flow-map { display: grid; gap: 18px; }
 .logic-block-grid { display: grid; grid-template-columns: repeat(2, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px; }
 .logic-block-grid .notes { align-self: start; }
-#flow-overview .logic-block-grid .notes:first-child { grid-column: 1 / -1; }
+#flow-overview .logic-block-grid .notes h3:not(:first-child) { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .logic-block-grid .notes.design-notes { grid-column: 1 / -1; }
 .flow-section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
 .flow-section h3 { margin: 0 0 14px; }
